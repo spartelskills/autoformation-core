@@ -483,7 +483,77 @@ layout: default
 
 
     <!-- ==================================================
-         4. TRANSPOSER — PROJET FIL ROUGE
+         4. ÉVALUER — LIVE CODING (40 MIN)
+         ================================================== -->
+
+    {% if page.live_coding %}
+
+      <section class="session-phase">
+
+        <div class="session-phase-header">
+
+          <div class="session-phase-marker">
+            4
+          </div>
+
+          <div>
+            <span class="session-phase-label">
+              Évaluer
+            </span>
+
+            <h3>Live Coding</h3>
+          </div>
+
+        </div>
+
+        <div class="activity-list">
+
+          <article class="activity-card activity-card-featured">
+
+            <div class="activity-card-header">
+
+              <span class="activity-code">
+                {{ page.live_coding.duree | default: 40 }} min
+              </span>
+
+              <h4>
+                {{ page.live_coding.titre | default: "Épreuve Certificative : Live Coding" }}
+              </h4>
+
+            </div>
+
+            <div class="activity-work">
+
+              <h5>Modalité & Périmètre</h5>
+
+              <ul>
+                {% if page.live_coding.modalite %}
+                  <li><strong>Modalité :</strong> {{ page.live_coding.modalite }}</li>
+                {% endif %}
+                {% if page.live_coding.support %}
+                  <li><strong>Support :</strong> {{ page.live_coding.support }}</li>
+                {% endif %}
+                {% if page.live_coding.objectif %}
+                  <li><strong>Travail à réaliser :</strong> {{ page.live_coding.objectif | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+                {% endif %}
+                {% if page.live_coding.exclusions %}
+                  <li><strong>Exclusions :</strong> {{ page.live_coding.exclusions }}</li>
+                {% endif %}
+              </ul>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    {% endif %}
+
+
+    <!-- ==================================================
+         5. TRANSPOSER — PROJET FIL ROUGE
          ================================================== -->
 
     {% if page.projet_fil_rouge and page.projet_fil_rouge.size > 0 %}
@@ -493,7 +563,7 @@ layout: default
         <div class="session-phase-header">
 
           <div class="session-phase-marker">
-            4
+            5
           </div>
 
           <div>
@@ -584,76 +654,6 @@ layout: default
             {% endif %}
 
           {% endfor %}
-
-        </div>
-
-      </section>
-
-    {% endif %}
-
-
-    <!-- ==================================================
-         5. ÉVALUER — LIVE CODING (40 MIN)
-         ================================================== -->
-
-    {% if page.live_coding %}
-
-      <section class="session-activity-group session-live-coding-group">
-
-        <div class="activity-group-header">
-
-          <span class="activity-step">
-            4
-          </span>
-
-          <div>
-            <h3>Live Coding</h3>
-
-            <p class="activity-group-description">
-              Épreuve individuelle chronométrée sans assistance ({{ page.live_coding.duree | default: 40 }} min).
-            </p>
-          </div>
-
-        </div>
-
-        <div class="activity-list">
-
-          <article class="activity-card activity-card-featured">
-
-            <div class="activity-card-header">
-
-              <span class="activity-code">
-                {{ page.live_coding.duree | default: 40 }} min
-              </span>
-
-              <h4>
-                {{ page.live_coding.titre | default: "Épreuve Certificative : Live Coding" }}
-              </h4>
-
-            </div>
-
-            <div class="activity-work">
-
-              <h5>Modalité & Périmètre</h5>
-
-              <ul>
-                {% if page.live_coding.modalite %}
-                  <li><strong>Modalité :</strong> {{ page.live_coding.modalite }}</li>
-                {% endif %}
-                {% if page.live_coding.support %}
-                  <li><strong>Support :</strong> {{ page.live_coding.support }}</li>
-                {% endif %}
-                {% if page.live_coding.objectif %}
-                  <li><strong>Travail à réaliser :</strong> {{ page.live_coding.objectif | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-                {% endif %}
-                {% if page.live_coding.exclusions %}
-                  <li><strong>Exclusions :</strong> {{ page.live_coding.exclusions }}</li>
-                {% endif %}
-              </ul>
-
-            </div>
-
-          </article>
 
         </div>
 

@@ -1,0 +1,1166 @@
+
+/* =========================================================
+   FORMATION WEB — TUTORIEL
+   ========================================================= */
+
+
+/* =========================================================
+   1. PAGE
+   ========================================================= */
+
+.tuto-page {
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tuto-content {
+  width: 100%;
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   2. EN-TÊTE COMPACT
+   ========================================================= */
+
+.tuto-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 0.5rem 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.tuto-topbar-left {
+  display: flex;
+  align-items: center;
+}
+
+.tuto-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.tuto-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-right: 1px solid #cbd5e1;
+  padding-right: 1.25rem;
+}
+
+.version-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tuto-topbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  padding: 0 0.6rem;
+  height: 2.2rem;
+  border-radius: 0.4rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tuto-topbar-btn.active {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tuto-topbar-btn:hover:not(.disabled):not(.active) {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.tuto-topbar-btn.disabled {
+  opacity: 0.5;
+  background-color: #f8fafc;
+  cursor: default;
+  box-shadow: none;
+}
+
+.tuto-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tuto-header-title {
+  display: block;
+}
+
+.tuto-code {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.tuto-code-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: monospace;
+  line-height: 1.2;
+}
+
+.badge-etape {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: monospace;
+  line-height: 1.2;
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  margin-right: 0.4rem;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.badge-etape.badge-etape-suite {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.tuto-topbar-badge-type,
+.tuto-topbar-badge-maturite {
+  margin-left: 0.45rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+}
+
+.badge-maturite.badge-tache,
+.badge-maturite.badge-ua-tache,
+.badge-type.badge-tache {
+  background-color: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+}
+
+.badge-maturite.badge-lab,
+.badge-maturite.badge-ua-lab,
+.badge-type.badge-atelier {
+  background-color: #f0f7ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.badge-type.badge-atelier-corrige,
+.badge-type.badge-atelier-notions {
+  background-color: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.badge-maturite.badge-tuto,
+.badge-maturite.badge-ua-tuto,
+.badge-type.badge-code {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-type.badge-notion {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.tuto-header h1 {
+  margin: 0;
+
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.tuto-subtitle {
+  margin: 0.35rem 0 0.5rem 0;
+  font-size: 1.05rem;
+  color: #4b5563;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   3. RÉFÉRENCES COMPACTES
+   ========================================================= */
+
+.tuto-references {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.4rem 0.6rem;
+
+  margin-top: 0.45rem;
+  align-items: center;
+}
+
+.tuto-breadcrumb-separator {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+.tuto-reference {
+  display: inline-flex;
+  align-items: baseline;
+
+  gap: 0.25rem;
+
+  min-width: 0;
+
+  color: #6b7280;
+
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.tuto-reference-label {
+  display: none;
+}
+
+.tuto-reference a {
+  color: #4b5563;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tuto-reference a:hover {
+  color: #7253ed;
+  text-decoration: underline;
+}
+
+.tuto-breadcrumb-current span {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   4. OUTILS DE LECTURE
+   ========================================================= */
+
+.tuto-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+
+/* =========================================================
+   5. CONTENU
+   ========================================================= */
+
+.tuto-page p,
+.tuto-page li,
+.tuto-page blockquote {
+  line-height: 1.7;
+}
+
+.tuto-page h1,
+.tuto-page h2,
+.tuto-page h3,
+.tuto-page h4,
+.tuto-page h5,
+.tuto-page h6 {
+  line-height: 1.3;
+}
+
+.tuto-page h1 {
+  font-size: 2rem !important;;
+}
+
+.tuto-page h2 {
+  font-size: 1.5rem !important;;
+}
+
+.tuto-page h3 {
+  font-size: 1.3rem !important;;
+}
+
+
+.tuto-page h4 {
+    font-size: 1.2rem !important;
+    text-transform: none !important;
+    letter-spacing:  normal !important;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   6. CODE
+   ========================================================= */
+
+.tuto-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+
+  line-height: 1.5;
+}
+
+.tuto-page code {
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   7. IMAGES
+   ========================================================= */
+
+.tuto-page img {
+  display: block;
+
+  max-width: 100%;
+  height: auto;
+
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   8. TABLEAUX
+   ========================================================= */
+
+.tuto-page table {
+  display: block;
+
+  max-width: 100%;
+
+  overflow-x: auto;
+}
+
+
+/* =========================================================
+   9. LISTE DES TUTORIELS
+   ========================================================= */
+
+.tuto-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+.tuto-card {
+  display: block;
+
+  padding: 1rem;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+
+  text-decoration: none;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tuto-card:hover {
+  text-decoration: none;
+
+  border-color: #cbd5e1;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.tuto-card-code {
+  display: block;
+
+  margin-bottom: 0.25rem;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tuto-card-title {
+  display: block;
+
+  font-size: 1rem;
+}
+
+.tuto-card-error {
+  color: #b00020;
+}
+
+
+/* =========================================================
+   10. NAVIGATION
+   ========================================================= */
+
+.next-step {
+  margin: 1.5rem 0 0;
+  padding: 0.5rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.next-step-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.next-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 48%;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.next-step-link:hover {
+  color: #111827;
+  background: #f3f4f6;
+  text-decoration: none;
+}
+
+.next-step-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.next-step-arrow {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.next-step-link:not(.previous-step-link) {
+  margin-left: auto;
+  text-align: right;
+  flex-direction: row;
+}
+
+
+/* =========================================================
+   11. MENU CONTEXTUEL DOMAINE
+   ========================================================= */
+
+.tuto-domain-menu {
+  position: relative;
+  margin: 0;
+}
+
+.tuto-domain-menu-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  height: 2.2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  color: #64748b;
+  font-size: 0.85rem;
+  list-style: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.tuto-domain-menu-summary:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.tuto-domain-menu-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tuto-domain-menu[open] .tuto-domain-menu-summary {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tuto-domain-menu[open] .tuto-domain-menu-icon {
+  transform: rotate(180deg);
+}
+
+.tuto-domain-menu-icon {
+  font-size: 0.6rem;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.tuto-domain-menu-content {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 50;
+  width: 350px;
+  max-width: calc(100vw - 2rem);
+  max-height: 400px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  padding: 1.25rem;
+}
+
+.tuto-domain-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tuto-domain-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tuto-domain-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.tuto-domain-ua-group {
+  margin-bottom: 1.25rem;
+}
+
+.tuto-domain-ua-group:last-child {
+  margin-bottom: 0;
+}
+
+.tuto-domain-ua-group h5 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-left: 0;
+  font-weight: 600;
+}
+
+/* Modification UI/UX Minimaliste mais plus UI */
+.tuto-domain-menu .tuto-list {
+  gap: 0.2rem;
+}
+
+.tuto-domain-menu .tuto-card {
+  position: relative;
+  min-height: auto;
+  padding: 0.35rem 0.6rem;
+  margin-left: -0.6rem;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  display: flex;
+  align-items: baseline;
+}
+
+.tuto-domain-menu .tuto-card:hover {
+  transform: none;
+  background: #f3f4f6;
+}
+
+.tuto-domain-menu .tuto-card-title {
+  font-size: 0.85rem;
+  color: #4b5563;
+  font-weight: 400;
+  transition: color 0.15s ease;
+  line-height: 1.4;
+}
+
+.tuto-domain-menu .tuto-card:hover .tuto-card-title {
+  color: #111827;
+}
+
+.tuto-domain-menu .tuto-card-number {
+  flex-shrink: 0;
+  width: 1.25rem;
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-align: left;
+  font-weight: 500;
+}
+
+.tuto-domain-menu .tuto-card-active {
+  background: #f5f3ff;
+  box-shadow: none;
+}
+
+.tuto-domain-menu .tuto-card-active:hover {
+  background: #ede9fe;
+}
+
+.tuto-domain-menu .tuto-card-active .tuto-card-title {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.tuto-domain-menu .tuto-card-active .tuto-card-number {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* Indicateur point pour le tuto actif */
+.tuto-domain-menu .tuto-card-active::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.65rem - 3px); /* Centrage sur la bordure de 1px */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #4f46e5;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* =========================================================
+   12. MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .tuto-page {
+    max-width: 100%;
+  }
+
+  .tuto-header {
+    margin-bottom: 1px;
+    padding-bottom: 1px;
+  }
+
+  .tuto-code {
+    margin-bottom: 0.1rem;
+  }
+
+  .tuto-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .tuto-references {
+    flex-direction: column;
+
+    gap: 0.2rem;
+
+    margin-top: 0.35rem;
+  }
+
+  .tuto-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tuto-topbar-right {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .tuto-topbar-nav {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .tuto-tools {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 0;
+  }
+
+  .next-step-navigation {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .next-step-link {
+    max-width: 100%;
+    width: 100%;
+    align-items: center;
+  }
+
+  .next-step-link:not(.previous-step-link) {
+    justify-content: flex-end;
+  }
+
+}
+
+
+
+/* =========================================================
+   13. RESULTAT ATTENDU
+   ========================================================= */
+
+.tuto-resultat {
+  display: none;
+}
+
+.tuto-resultat.show {
+  display: block;
+}
+
+.btn-toggle-resultat {
+  margin-bottom: 1.5rem;
+}
+
+/* Cache également le wrapper généré par iframe-controls.js s'il contient tuto-resultat */
+.iframe-wrapper:has(.tuto-resultat) {
+  display: none;
+}
+
+.iframe-wrapper.show:has(.tuto-resultat) {
+  display: block;
+}
+
+
+/* =========================================================
+   14. LAYOUT SIDEBAR & FLOATING ACTION BAR
+   ========================================================= */
+
+.tuto-layout-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  align-items: flex-start;
+  position: relative;
+}
+
+.tuto-main-column {
+  flex: 1;
+  min-width: 0; 
+  padding-right: 1.5rem;
+  transition: padding-right 0.3s ease;
+}
+
+/* Sidebar */
+.tuto-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 1.5rem;
+  height: calc(100vh - 3rem);
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 1.5rem;
+  overflow-y: auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+}
+
+.tuto-sidebar.collapsed {
+  width: 0;
+  padding-left: 0;
+  border-left: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.tuto-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tuto-sidebar-title {
+  margin: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.tuto-sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  font-family: monospace;
+}
+
+.tuto-sidebar-toggle:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.tuto-sidebar-open-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 0;
+  z-index: 90;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-right: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.35rem 0 0 0.35rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  box-shadow: -2px 2px 5px rgba(0,0,0,0.05);
+  display: none;
+  transition: all 0.2s ease;
+}
+
+.tuto-sidebar-open-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.tuto-sidebar.collapsed + .tuto-sidebar-open-btn {
+  display: block;
+}
+
+/* Redefine domain menu inside sidebar */
+.tuto-sidebar .tuto-domain-menu {
+  position: static;
+}
+.tuto-sidebar .tuto-domain-menu-content {
+  position: static;
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  max-height: none;
+  overflow-y: visible;
+}
+
+.tuto-domain-name {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+/* Floating Action Bar */
+.tuto-action-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: max-content;
+  max-width: 95vw;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e8f0;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tuto-action-bar.unpinned {
+  position: absolute;
+}
+
+.tuto-action-bar.pos-top {
+  bottom: auto;
+  top: 1rem;
+}
+
+.tuto-action-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.tuto-action-bar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tuto-action-bar-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.tuto-action-bar-separator {
+  width: 1px;
+  height: 1.5rem;
+  background-color: #cbd5e1;
+}
+
+.tuto-topbar-right {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
+  .tuto-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+    padding-left: 0;
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+  }
+  .tuto-main-column {
+    padding-right: 0;
+  }
+}
+
+/* =========================================================
+   CARTE & BOUTON DE CONSULTATION DE LA SOLUTION (UA-LAB)
+   ========================================================= */
+
+.tuto-solution-section {
+  margin: 2.5rem 0 2rem 0;
+}
+
+.tuto-solution-toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.tuto-solution-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.4rem;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  border: 1.5px solid #bae6fd;
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(3, 105, 161, 0.08);
+  font-family: inherit;
+}
+
+.tuto-solution-toggle-btn:hover {
+  background-color: #e0f2fe;
+  border-color: #0284c7;
+  color: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(3, 105, 161, 0.12);
+}
+
+.tuto-solution-toggle-btn.is-active {
+  background-color: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.tuto-solution-toggle-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.tuto-solution-toggle-arrow {
+  font-size: 0.75rem;
+  color: #0284c7;
+  transition: transform 0.2s ease;
+}
+
+.tuto-solution-container[hidden] {
+  display: none;
+}
+
+.tuto-solution-container:not([hidden]) {
+  display: block;
+  animation: tutoFadeIn 0.25s ease-in-out;
+}
+
+@keyframes tutoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tuto-solution-card {
+  margin: 1rem 0 2rem 0;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.tuto-solution-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tuto-solution-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid #bae6fd;
+}
+
+.tuto-solution-title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.tuto-solution-desc {
+  color: #475569;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.tuto-solution-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+}
+
+.tuto-solution-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #1e293b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.tuto-solution-btn:hover {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+  color: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tuto-solution-btn-marp {
+  border-color: #bae6fd;
+  background: #f0f9ff;
+}
+
+.tuto-solution-btn-marp:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+
+.tuto-solution-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.tuto-solution-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.tuto-solution-text strong {
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.tuto-solution-text small {
+  font-size: 0.75rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tuto-solution-ver {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0284c7;
+  background: #e0f2fe;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  margin-left: auto;
+}
+

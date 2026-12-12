@@ -1,0 +1,307 @@
+---
+layout: default
+---
+
+<div class="tuto-layout-wrapper">
+  
+  <div class="tuto-main-column">
+    <div class="tuto-page layout-page">
+      
+      {% include tuto-nav-logic.html %}
+
+      <div class="tuto-topbar">
+        <div class="tuto-topbar-left">
+          {% if page.tuto_id %}
+          <span class="tuto-code">
+            <span class="tuto-code-badge">{{ page.tuto_id }}</span>
+            {% assign current_ua_header = site.uas | where: "code", page.ua | first %}
+            {% assign current_tuto_type = page.type %}
+            {% if current_tuto_type and current_tuto_type != "" %}
+              {% assign type_clean_header = current_tuto_type | replace: "tuto-", "" | strip %}
+              {% assign type_head_str = current_tuto_type | downcase %}
+              {% if type_head_str contains "atelier-notion" or type_head_str contains "corrige" or type_head_str contains "corrigé" %}
+                {% assign type_head_class = "badge-atelier-corrige badge-atelier-notions" %}
+                {% assign type_head_text = "Atelier corrigé" %}
+              {% elsif type_head_str contains "atelier" %}
+                {% assign type_head_class = "badge-atelier" %}
+                {% assign type_head_text = "Atelier" %}
+              {% elsif type_head_str contains "tach" or type_head_str contains "tâch" %}
+                {% assign type_head_class = "badge-tache" %}
+                {% assign type_head_text = "Tâche" %}
+              {% elsif type_head_str contains "notion" %}
+                {% assign type_head_class = "badge-notion" %}
+                {% assign type_head_text = "Notion" %}
+              {% elsif type_head_str contains "code" %}
+                {% assign type_head_class = "badge-code" %}
+                {% assign type_head_text = "Code" %}
+              {% else %}
+                {% assign type_head_class = "badge-default" %}
+                {% assign type_head_text = type_clean_header | capitalize %}
+              {% endif %}
+              <span class="badge-type tuto-topbar-badge-type tuto-topbar-badge-maturite {{ type_head_class }}">
+                {{ type_head_text }}
+              </span>
+            {% else %}
+              {% assign current_maturite_header = page.maturite | default: current_ua_header.maturite %}
+              {% if current_maturite_header %}
+                {% assign mat_clean_header = current_maturite_header | replace: "UA-", "" | strip %}
+                {% assign mat_head_str = current_maturite_header | downcase %}
+                {% if mat_head_str contains "tach" or mat_head_str contains "tâch" or mat_head_str contains "projet" %}
+                  {% assign mat_head_class = "badge-tache" %}
+                  {% assign mat_head_text = "Projet" %}
+                {% elsif mat_head_str contains "ua-lab" %}
+                  {% assign mat_head_class = "badge-lab" %}
+                  {% assign mat_head_text = "UA-Lab" %}
+                {% elsif mat_head_str contains "lab" %}
+                  {% assign mat_head_class = "badge-lab" %}
+                  {% assign mat_head_text = "Lab" %}
+                {% elsif mat_head_str contains "tuto" %}
+                  {% assign mat_head_class = "badge-tuto" %}
+                  {% assign mat_head_text = "Tuto" %}
+                {% else %}
+                  {% assign mat_head_class = "badge-default" %}
+                  {% assign mat_head_text = mat_clean_header %}
+                {% endif %}
+                <span class="badge-maturite tuto-topbar-badge-maturite {{ mat_head_class }}">
+                  {{ mat_head_text }}
+                </span>
+              {% endif %}
+            {% endif %}
+            <span class="tuto-domain-name">
+              {% assign current_domaine_code_header = page.domaine | default: current_ua_header.domaine %}
+              {% assign current_domaine_header = site.domaines | where: "code", current_domaine_code_header | first %}
+              {{ current_domaine_header.title }}
+            </span>
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+  <header class="tuto-header layout-header">
+    <div class="tuto-header-title">
+      <h1>{{ page.title }}</h1>
+      {% if page.sous_titre %}
+      <p class="tuto-subtitle">{{ page.sous_titre }}</p>
+      {% elsif page.subtitle %}
+      <p class="tuto-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+    </div>
+    <div class="tuto-references tuto-breadcrumb">
+      {% assign current_ua = nil %}
+      {% if page.ua %}
+        {% assign current_ua = site.uas | where: "code", page.ua | first %}
+      {% endif %}
+
+      {% assign current_domaine_code = page.domaine | default: current_ua.domaine %}
+      {% assign current_competence_code = page.competence | default: current_ua.competence %}
+
+      {% assign current_competence = nil %}
+      {% if current_competence_code %}
+        {% assign current_competence = site.competences | where: "code", current_competence_code | first %}
+      {% endif %}
+
+      {% assign current_domaine = nil %}
+      {% if current_domaine_code %}
+        {% assign current_domaine = site.domaines | where: "code", current_domaine_code | first %}
+      {% endif %}
+
+      {% if current_competence %}
+        {% if current_competence.mission %}
+          {% assign mission = site.missions | where: "code", current_competence.mission | first %}
+          <span class="tuto-reference layout-reference">
+            {% if mission %}
+              <a href="{{ mission.url | relative_url }}" title="{{ mission.title }}">{{ mission.code }}</a>
+            {% else %}
+              {{ current_competence.mission }}
+            {% endif %}
+          </span>
+          <span class="tuto-breadcrumb-separator">&gt;</span>
+        {% endif %}
+
+        <span class="tuto-reference layout-reference">
+          <a href="{{ current_competence.url | relative_url }}" title="{{ current_competence.title }}">{{ current_competence.code }}</a>
+        </span>
+      {% endif %}
+
+      {% if current_domaine %}
+        {% if current_competence %}
+          <span class="tuto-breadcrumb-separator">&gt;</span>
+        {% endif %}
+        <span class="tuto-reference layout-reference">
+          <a href="{{ current_domaine.url | relative_url }}" title="{{ current_domaine.code }} — {{ current_domaine.title }}">{{ current_domaine.slug | default: current_domaine.mini-code | default: current_domaine.title }}</a>
+        </span>
+      {% endif %}
+
+      {% if current_ua %}
+        {% if current_domaine or current_competence %}
+          <span class="tuto-breadcrumb-separator">&gt;</span>
+        {% endif %}
+        <span class="tuto-reference layout-reference">
+          <a href="{{ current_ua.url | relative_url }}" title="{{ current_ua.code }} — {{ current_ua.title }}">{{ current_ua.slug | default: current_ua.title }}</a>
+        </span>
+      {% endif %}
+
+      {% if page.slug %}
+        <span class="tuto-breadcrumb-separator">&gt;</span>
+        <span class="tuto-reference layout-reference tuto-breadcrumb-current">
+          <span title="{{ page.tuto_id }} — {{ page.title }}">{{ page.slug }}</span>
+        </span>
+      {% endif %}
+    </div>
+
+  </header>
+
+
+
+
+
+
+
+
+  <!-- ==================================================
+       CONTENU
+       ================================================== -->
+
+  <main class="tuto-content">
+
+    {% if page.en_construction and site.show_construction != true %}
+      <p>🚧 <strong>Ce tutoriel est en cours de construction.</strong> Son contenu sera disponible prochainement.</p>
+    {% else %}
+      {% if page.en_construction %}
+        <div class="banner-construction" style="background: #fff3cd; color: #856404; padding: 15px; margin-bottom: 25px; border-radius: 6px; border: 1px solid #ffeeba;">
+          🚧 <strong>Mode Conception actif</strong> : Ce tutoriel est marqué "en construction". Son contenu vous est affiché pour révision.
+        </div>
+      {% endif %}
+      {{ content }}
+    {% endif %}
+
+  </main>
+
+
+  <!-- ==================================================
+       LIVRABLES RÉALISÉS DE L'ATELIER (SOLUTION CONSULTABLE)
+       ================================================== -->
+
+  {% include tuto-livrables.html %}
+
+
+  <!-- ==================================================
+       NAVIGATION
+       ================================================== -->
+
+  {% include next-step.html %}
+
+    </div>
+  </div>
+
+  <aside class="tuto-sidebar" id="tuto-sidebar">
+    <div class="tuto-sidebar-header" style="align-items: flex-end;">
+      <div class="tuto-sidebar-tabs" style="display:flex; gap:0.5rem; flex:1;">
+        <button class="tuto-sidebar-tab" onclick="switchSidebarMenu('domain')" style="background:none; border:none; border-bottom:2px solid transparent; color:#64748b; font-weight:600; padding:0.25rem 0.5rem; cursor:pointer; font-size:0.85rem;">Domaine</button>
+        <button class="tuto-sidebar-tab" onclick="switchSidebarMenu('session')" style="background:none; border:none; border-bottom:2px solid #2563eb; color:#0f172a; font-weight:600; padding:0.25rem 0.5rem; cursor:pointer; font-size:0.85rem;">Session</button>
+      </div>
+      <button class="tuto-sidebar-toggle" id="tuto-sidebar-toggle" title="Réduire le menu" style="margin-bottom:0.25rem;">
+        <span class="tuto-sidebar-icon-close">>&gt;</span>
+      </button>
+    </div>
+    <div class="tuto-sidebar-content" id="sidebar-domain-menu" style="display: none;">
+      {% include tuto-domain-menu.html %}
+    </div>
+    <div class="tuto-sidebar-content" id="sidebar-session-menu">
+      {% include tuto-session-menu.html %}
+    </div>
+    
+    <script>
+      function switchSidebarMenu(menu) {
+        var tabs = document.querySelectorAll('.tuto-sidebar-tab');
+        tabs.forEach(function(tab) {
+          tab.style.borderColor = 'transparent';
+          tab.style.color = '#64748b';
+        });
+        document.getElementById('sidebar-domain-menu').style.display = 'none';
+        document.getElementById('sidebar-session-menu').style.display = 'none';
+        
+        if(menu === 'domain') {
+          tabs[0].style.borderColor = '#2563eb';
+          tabs[0].style.color = '#0f172a';
+          document.getElementById('sidebar-domain-menu').style.display = 'block';
+          localStorage.setItem('tutoActiveMenu', 'domain');
+        } else {
+          tabs[1].style.borderColor = '#2563eb';
+          tabs[1].style.color = '#0f172a';
+          document.getElementById('sidebar-session-menu').style.display = 'block';
+          localStorage.setItem('tutoActiveMenu', 'session');
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        var savedMenu = localStorage.getItem('tutoActiveMenu');
+        if (savedMenu === 'domain') {
+          switchSidebarMenu('domain');
+        } else {
+          switchSidebarMenu('session');
+        }
+      });
+    </script>
+  </aside>
+  
+  <button class="tuto-sidebar-open-btn" id="tuto-sidebar-open-btn" title="Afficher le parcours">
+    &lt;&lt;
+  </button>
+</div>
+
+<div class="tuto-action-bar" id="tuto-action-bar">
+  <div class="tuto-action-bar-inner">
+    <div class="tuto-action-bar-nav">
+      {% if previous_type %}
+        <a class="tuto-topbar-btn" href="{{ previous_url | relative_url }}" title="{{ previous_title }}">←</a>
+      {% else %}
+        <span class="tuto-topbar-btn disabled">←</span>
+      {% endif %}
+      
+      {% if next_type %}
+        <a class="tuto-topbar-btn" href="{{ next_url | relative_url }}" title="{{ next_title }}">→</a>
+      {% else %}
+        <span class="tuto-topbar-btn disabled">→</span>
+      {% endif %}
+    </div>
+    <div class="tuto-action-bar-tools">
+      {% include version-switcher.html %}
+      {% include text-size-control.html %}
+      <div class="tuto-action-bar-separator"></div>
+      <button class="tuto-topbar-btn tuto-action-bar-pos-btn" id="tuto-action-bar-pos-btn" title="Changer la position (Haut/Bas)">↕️</button>
+      <button class="tuto-topbar-btn tuto-action-bar-pin-btn" id="tuto-action-bar-pin-btn" title="Détacher / Épingler la barre">📌</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     DONNÉES POUR JAVASCRIPT
+     ====================================================== -->
+
+<script>
+
+  window.formationTuto = {
+
+    id: "{{ page.tuto_id | escape }}",
+
+    version: "{{ page.version | escape }}",
+
+    slug: "{{ page.slug | escape }}",
+
+    normalUrl:
+      "{% if page.version == 'normal' %}{{ page.url | relative_url }}{% endif %}",
+
+    compactUrl:
+      "{% if page.version == 'compact' %}{{ page.url | relative_url }}{% endif %}",
+
+    detailleUrl:
+      "{% if page.version == 'detaille' %}{{ page.url | relative_url }}{% endif %}"
+
+  };
+
+
+
+</script>
+
+<script src="{{ '/core/assets/js/tuto.js' | relative_url }}"></script>

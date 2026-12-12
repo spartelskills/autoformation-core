@@ -115,7 +115,7 @@ layout: default
     {% else %}
 
       <p>
-        Aucune compétence actuellement rattachée à ce module au niveau N3.
+        Aucune compétence actuellement rattachée à ce module au niveau {{ site.niveau | default: 'N3' | upcase }}.
       </p>
 
     {% endif %}

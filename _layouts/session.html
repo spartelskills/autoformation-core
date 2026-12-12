@@ -191,32 +191,27 @@ layout: default
                       <a href="{{ ua.url | relative_url }}">
                         {{ ua.code }}
                       </a>
-                      {% if first_etape and first_etape != "" %}
-                        <span class="badge-etape">
-                          {% if first_etape == last_etape %}
-                            Étape {{ first_etape }}
-                          {% else %}
-                            Étapes {{ first_etape }} à {{ last_etape }}
-                          {% endif %}
-                        </span>
-                      {% endif %}
                     </span>
 
-                    {% if ua.maturite %}
-                      {% assign mat_clean = ua.maturite | replace: "UA-", "" | strip %}
-                      {% assign mat_str = ua.maturite | downcase %}
-                      {% if mat_str contains "tach" or mat_str contains "tâch" or mat_str contains "projet" %}
+                    {% assign ua_type_raw = ua.type | default: ua.maturite %}
+                    {% if ua_type_raw %}
+                      {% assign mat_clean = ua_type_raw | replace: "UA-", "" | strip %}
+                      {% assign mat_str = ua_type_raw | downcase %}
+                      {% if mat_str contains "tache" or mat_str contains "tâch" or mat_str contains "projet" %}
                         {% assign mat_badge_class = "badge-tache" %}
-                        {% assign mat_badge_text = "Projet" %}
-                      {% elsif mat_str contains "ua-lab" %}
+                        {% assign mat_badge_text = "Tâches" %}
+                      {% elsif mat_str contains "guide" and mat_str contains "non" %}
                         {% assign mat_badge_class = "badge-lab" %}
-                        {% assign mat_badge_text = "UA-Lab" %}
+                        {% assign mat_badge_text = "Ateliers non guidé" %}
+                      {% elsif mat_str contains "guide" %}
+                        {% assign mat_badge_class = "badge-lab" %}
+                        {% assign mat_badge_text = "Ateliers guidé" %}
                       {% elsif mat_str contains "lab" %}
                         {% assign mat_badge_class = "badge-lab" %}
-                        {% assign mat_badge_text = "Lab" %}
+                        {% assign mat_badge_text = "Ateliers non guidé" %}
                       {% elsif mat_str contains "tuto" %}
                         {% assign mat_badge_class = "badge-tuto" %}
-                        {% assign mat_badge_text = "Tuto" %}
+                        {% assign mat_badge_text = "Tutoriels" %}
                       {% else %}
                         {% assign mat_badge_class = "badge-default" %}
                         {% assign mat_badge_text = mat_clean %}

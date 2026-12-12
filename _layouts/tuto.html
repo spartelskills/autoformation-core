@@ -33,10 +33,10 @@ layout: default
                 {% assign type_head_text = "Tâche" %}
               {% elsif type_head_str contains "isole" or type_head_str contains "isolé" or type_head_str contains "notion" %}
                 {% assign type_head_class = "badge-notion" %}
-                {% assign type_head_text = "Tutoriel isolé" %}
+                {% assign type_head_text = "Tutoriel" %}
               {% elsif type_head_str contains "sequence" or type_head_str contains "séquence" or type_head_str contains "code" %}
                 {% assign type_head_class = "badge-code" %}
-                {% assign type_head_text = "Tutoriel" %}
+                {% assign type_head_text = "Tutoriel guidé" %}
               {% else %}
                 {% assign type_head_class = "badge-default" %}
                 {% assign type_head_text = type_clean_header | capitalize %}

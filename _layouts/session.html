@@ -119,9 +119,9 @@ layout: default
 
       </div>
 
-      <p>
-        {{ page.description }}
-      </p>
+      <div class="session-description-content">
+        {{ page.description | markdownify }}
+      </div>
 
     </section>
 

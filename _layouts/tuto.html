@@ -22,18 +22,21 @@ layout: default
               {% if type_head_str contains "atelier-notion" or type_head_str contains "corrige" or type_head_str contains "corrigé" %}
                 {% assign type_head_class = "badge-atelier-corrige badge-atelier-notions" %}
                 {% assign type_head_text = "Atelier corrigé" %}
+              {% elsif type_head_str contains "atelier" and page.livrables and page.livrables.size > 0 %}
+                {% assign type_head_class = "badge-atelier-corrige badge-atelier-notions" %}
+                {% assign type_head_text = "Atelier corrigé" %}
               {% elsif type_head_str contains "atelier" %}
                 {% assign type_head_class = "badge-atelier" %}
                 {% assign type_head_text = "Atelier" %}
               {% elsif type_head_str contains "tach" or type_head_str contains "tâch" %}
                 {% assign type_head_class = "badge-tache" %}
                 {% assign type_head_text = "Tâche" %}
-              {% elsif type_head_str contains "notion" %}
+              {% elsif type_head_str contains "isole" or type_head_str contains "isolé" or type_head_str contains "notion" %}
                 {% assign type_head_class = "badge-notion" %}
-                {% assign type_head_text = "Notion" %}
-              {% elsif type_head_str contains "code" %}
+                {% assign type_head_text = "Tutoriel isolé" %}
+              {% elsif type_head_str contains "sequence" or type_head_str contains "séquence" or type_head_str contains "code" %}
                 {% assign type_head_class = "badge-code" %}
-                {% assign type_head_text = "Code" %}
+                {% assign type_head_text = "Tutoriel" %}
               {% else %}
                 {% assign type_head_class = "badge-default" %}
                 {% assign type_head_text = type_clean_header | capitalize %}

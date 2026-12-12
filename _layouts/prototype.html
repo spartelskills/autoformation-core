@@ -124,6 +124,56 @@ layout: default
 
 
         <!-- ==========================================
+             LIVE CODING (40 MIN)
+             ========================================== -->
+
+        {% if page.live_coding %}
+
+          <section class="prototype-section">
+
+            <div class="prototype-section-header">
+
+              <span class="prototype-section-number">
+                03
+              </span>
+
+              <div>
+                <h2>{{ page.live_coding.titre | default: "Live Coding (40 min)" }}</h2>
+
+                <p class="prototype-section-intro">
+                  Épreuve individuelle chronométrée sans assistance
+                </p>
+              </div>
+
+            </div>
+
+            <ul class="prototype-deliverables">
+              {% if page.live_coding.modalite %}
+                <li>
+                  <span class="prototype-check">•</span>
+                  <span><strong>Modalité :</strong> {{ page.live_coding.modalite }}</span>
+                </li>
+              {% endif %}
+              {% if page.live_coding.objectif %}
+                <li>
+                  <span class="prototype-check">•</span>
+                  <span><strong>Travail à réaliser :</strong> {{ page.live_coding.objectif | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                </li>
+              {% endif %}
+              {% if page.live_coding.exclusions %}
+                <li>
+                  <span class="prototype-check">•</span>
+                  <span><strong>Exclusions :</strong> {{ page.live_coding.exclusions }}</span>
+                </li>
+              {% endif %}
+            </ul>
+
+          </section>
+
+        {% endif %}
+
+
+        <!-- ==========================================
              UNITÉS D'APPRENTISSAGE
              ========================================== -->
 

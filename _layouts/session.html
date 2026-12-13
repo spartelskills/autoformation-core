@@ -179,103 +179,10 @@ layout: default
         <div class="session-uas">
 
           {% for ua_code in page.uas %}
-            {% assign ua = site.uas | where: "code", ua_code | first %}
-            {% if ua %}
-              {% assign current_group_tutos = site.tutos | where: "ua", ua_code | where: "version", "normal" | sort: "etape" %}
-              {% assign first_etape = current_group_tutos.first.etape %}
-              {% assign last_etape = current_group_tutos.last.etape %}
-              <article class="ua-card">
-                <div class="ua-card-header">
-                  <div class="ua-card-header-top">
-                    <span class="ua-card-code">
-                      <a href="{{ ua.url | relative_url }}">
-                        {{ ua.code }}
-                      </a>
-                    </span>
-
-                    {% assign ua_type_raw = ua.type | default: ua.maturite %}
-                    {% if ua_type_raw %}
-                      {% assign mat_clean = ua_type_raw | replace: "UA-", "" | strip %}
-                      {% assign mat_str = ua_type_raw | downcase %}
-                      {% if mat_str contains "tache" or mat_str contains "tâch" or mat_str contains "projet" %}
-                        {% assign mat_badge_class = "badge-tache" %}
-                        {% assign mat_badge_text = "Tâches" %}
-                      {% elsif mat_str contains "guide" and mat_str contains "non" %}
-                        {% assign mat_badge_class = "badge-lab" %}
-                        {% assign mat_badge_text = "Ateliers non guidé" %}
-                      {% elsif mat_str contains "guide" %}
-                        {% assign mat_badge_class = "badge-lab" %}
-                        {% assign mat_badge_text = "Ateliers guidé" %}
-                      {% elsif mat_str contains "lab" %}
-                        {% assign mat_badge_class = "badge-lab" %}
-                        {% assign mat_badge_text = "Ateliers non guidé" %}
-                      {% elsif mat_str contains "tuto" %}
-                        {% assign mat_badge_class = "badge-tuto" %}
-                        {% assign mat_badge_text = "Tutoriels" %}
-                      {% else %}
-                        {% assign mat_badge_class = "badge-default" %}
-                        {% assign mat_badge_text = mat_clean %}
-                      {% endif %}
-                      <span class="badge-maturite {{ mat_badge_class }}">
-                        {{ mat_badge_text }}
-                      </span>
-                    {% endif %}
-                  </div>
-
-                  <h3>
-                    {{ ua.title }}
-                  </h3>
-
-                  {% if ua.objectif %}
-                    <p class="ua-card-objective">
-                      {{ ua.objectif }}
-                    </p>
-                  {% endif %}
-                </div>
-
-                <div class="ua-card-references">
-                  {% if ua.competence %}
-                    <p class="ua-card-reference">
-                      <strong>Compétence</strong>
-                      {% assign competence = site.competences | where: "code", ua.competence | first %}
-                      {% if competence %}
-                        <a href="{{ competence.url | relative_url }}">
-                          {{ competence.title }}
-                        </a>
-                      {% else %}
-                        {{ ua.competence }}
-                      {% endif %}
-                    </p>
-                  {% endif %}
-
-                  {% if ua.domaine %}
-                    <p class="ua-card-reference">
-                      <strong>Domaine</strong>
-                      {% assign domaine = site.domaines | where: "code", ua.domaine | first %}
-                      {% if domaine %}
-                        <a href="{{ domaine.url | relative_url }}">
-                          {{ domaine.title }}
-                        </a>
-                      {% else %}
-                        {{ ua.domaine }}
-                      {% endif %}
-                    </p>
-                  {% endif %}
-                </div>
-
-                <div class="ua-card-tutos">
-                  <div class="ua-card-tutos-header">
-                    <h4>
-                      Tutoriels
-                    </h4>
-                    <span>
-                      {{ current_group_tutos.size }}
-                    </span>
-                  </div>
-
-                  {% include tuto-list.html tutos=current_group_tutos maturite=ua.maturite %}
-                </div>
-              </article>
+            {% assign ua_obj = site.uas | where: "code", ua_code | first %}
+            {% if ua_obj %}
+              {% assign current_group_tutos = site.tutos | where: "ua", ua_code | where: "version", "normal" | sort: "nav_order" | sort: "etape" %}
+              {% include session-ua-card.html ua=ua_obj tutos=current_group_tutos %}
             {% endif %}
           {% endfor %}
 

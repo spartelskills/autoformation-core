@@ -1180,3 +1180,71 @@
   margin-left: auto;
 }
 
+
+/* --- Barre d'aide IA (Prompt & Lancement IAs) --- */
+.tuto-ai-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.tuto-ai-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tuto-ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tuto-ai-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #4f46e5;
+  border: 1px solid #4338ca;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tuto-ai-btn:hover {
+  background: #4338ca;
+}
+
+.tuto-ai-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tuto-ai-link:hover {
+  color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.tuto-ai-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #059669;
+  margin-left: auto;
+}

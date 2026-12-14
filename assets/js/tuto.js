@@ -137,4 +137,88 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
+  // 4. Barre d'aide IA (Copier prompt + Lancement ChatGPT / Claude / Gemini / Perplexity)
+  const aiBar = document.getElementById('tuto-ai-bar');
+  if (aiBar) {
+    const copyBtn = document.getElementById('btn-copy-ai-prompt');
+    const statusEl = document.getElementById('tuto-ai-status');
+    const aiLinks = aiBar.querySelectorAll('.tuto-ai-link');
+
+    function buildAiPrompt(maxContentLength) {
+      const id = aiBar.dataset.tutoId || '';
+      const title = aiBar.dataset.tutoTitle || document.title;
+      const ua = aiBar.dataset.tutoUa || '';
+      const domaine = aiBar.dataset.tutoDomaine || '';
+      const contentEl = document.querySelector('.tuto-content');
+      let rawText = contentEl ? contentEl.innerText.replace(/\s+\n/g, '\n').trim() : '';
+      if (maxContentLength && rawText.length > maxContentLength) {
+        rawText = rawText.slice(0, maxContentLength) + '\n... [Contenu tronqué pour l\'URL, collez le prompt complet depuis le presse-papiers]';
+      }
+
+      return [
+        'Tu es un tuteur pédagogique bienveillant pour des apprenants en développement web/mobile (niveau Bac+2).',
+        'Aide-moi à comprendre ce tutoriel étape par étape, en français simple et clair :',
+        '- Code : ' + id + (ua ? ' | UA : ' + ua : '') + (domaine ? ' | Domaine : ' + domaine : ''),
+        '- Titre : ' + title,
+        '- Lien : ' + window.location.href,
+        '',
+        'Consignes :',
+        '1. Résume l\'objectif du tutoriel en 3 phrases simples.',
+        '2. Explique les notions clés avec des exemples concrets.',
+        '3. Pose-moi 2 questions pour vérifier ma compréhension avant de me donner la solution complète.',
+        '',
+        'Contenu du tutoriel :',
+        rawText
+      ].join('\n');
+    }
+
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (statusEl) statusEl.textContent = message;
+        }).catch(function() {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (statusEl) statusEl.textContent = message;
+      }
+      if (statusEl) {
+        setTimeout(function() { statusEl.textContent = ''; }, 3500);
+      }
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        const fullPrompt = buildAiPrompt(0);
+        copyToClipboard(fullPrompt, 'Prompt copié dans le presse-papiers !');
+      });
+    }
+
+    aiLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        const provider = link.dataset.aiProvider;
+        const fullPrompt = buildAiPrompt(0);
+        const urlPrompt = encodeURIComponent(buildAiPrompt(1400));
+
+        copyToClipboard(fullPrompt, 'Prompt copié ! Collez-le si besoin (Ctrl+V).');
+
+        if (provider === 'chatgpt') {
+          link.href = 'https://chatgpt.com/?q=' + urlPrompt;
+        } else if (provider === 'claude') {
+          link.href = 'https://claude.ai/new?q=' + urlPrompt;
+        } else if (provider === 'perplexity') {
+          link.href = 'https://www.perplexity.ai/search?q=' + urlPrompt;
+        } else if (provider === 'gemini') {
+          link.href = 'https://gemini.google.com/app';
+        }
+      });
+    });
+  }
+
 });

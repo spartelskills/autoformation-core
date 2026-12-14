@@ -154,6 +154,24 @@ layout: default
 
   </header>
 
+  <section class="tuto-ai-bar" id="tuto-ai-bar"
+    data-tuto-id="{{ page.tuto_id | escape }}"
+    data-tuto-title="{{ page.title | escape }}"
+    data-tuto-ua="{{ page.ua | escape }}"
+    data-tuto-domaine="{{ current_domaine_header.title | escape }}">
+    <span class="tuto-ai-label">Comprendre avec une IA :</span>
+    <div class="tuto-ai-actions">
+      <button type="button" class="tuto-ai-btn" id="btn-copy-ai-prompt">
+        Copier le prompt IA
+      </button>
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tuto-ai-link" data-ai-provider="chatgpt">ChatGPT</a>
+      <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="tuto-ai-link" data-ai-provider="claude">Claude</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="tuto-ai-link" data-ai-provider="gemini">Gemini</a>
+      <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer" class="tuto-ai-link" data-ai-provider="perplexity">Perplexity</a>
+    </div>
+    <span class="tuto-ai-status" id="tuto-ai-status" aria-live="polite"></span>
+  </section>
+
 
 
 

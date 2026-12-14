@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
 
-    function buildAiPrompt(maxContentLength) {
+    function buildAiPrompt() {
       const personaKey = (personaSelect && AI_PERSONAS[personaSelect.value]) ? personaSelect.value : 'tuteur';
       const persona = AI_PERSONAS[personaKey];
       const id = aiBar.dataset.tutoId || '';
@@ -190,10 +190,7 @@ document.addEventListener("DOMContentLoaded", function() {
       const ua = aiBar.dataset.tutoUa || '';
       const domaine = aiBar.dataset.tutoDomaine || '';
       const contentEl = document.querySelector('.tuto-content');
-      let rawText = contentEl ? contentEl.innerText.replace(/\s+\n/g, '\n').trim() : '';
-      if (maxContentLength && rawText.length > maxContentLength) {
-        rawText = rawText.slice(0, maxContentLength) + '\n... [Contenu tronqué pour l\'URL, collez le prompt complet depuis le presse-papiers]';
-      }
+      const rawText = contentEl ? contentEl.innerText.replace(/\s+\n/g, '\n').trim() : '';
 
       return [
         persona.role,
@@ -233,28 +230,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (copyBtn) {
       copyBtn.addEventListener('click', function() {
-        const fullPrompt = buildAiPrompt(0);
-        copyToClipboard(fullPrompt, 'Prompt copié dans le presse-papiers !');
+        copyToClipboard(buildAiPrompt(), 'Prompt complet copié !');
       });
     }
 
     aiLinks.forEach(function(link) {
       link.addEventListener('click', function() {
-        const provider = link.dataset.aiProvider;
-        const fullPrompt = buildAiPrompt(0);
-        const urlPrompt = encodeURIComponent(buildAiPrompt(1400));
-
-        copyToClipboard(fullPrompt, 'Prompt copié ! Collez-le si besoin (Ctrl+V).');
-
-        if (provider === 'chatgpt') {
-          link.href = 'https://chatgpt.com/?q=' + urlPrompt;
-        } else if (provider === 'claude') {
-          link.href = 'https://claude.ai/new?q=' + urlPrompt;
-        } else if (provider === 'perplexity') {
-          link.href = 'https://www.perplexity.ai/search?q=' + urlPrompt;
-        } else if (provider === 'gemini') {
-          link.href = 'https://gemini.google.com/app';
-        }
+        copyToClipboard(buildAiPrompt(), 'Prompt complet copié ! Collez-le (Ctrl+V).');
       });
     });
   }

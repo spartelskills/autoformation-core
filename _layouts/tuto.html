@@ -159,8 +159,13 @@ layout: default
     data-tuto-title="{{ page.title | escape }}"
     data-tuto-ua="{{ page.ua | escape }}"
     data-tuto-domaine="{{ current_domaine_header.title | escape }}">
-    <span class="tuto-ai-label">Comprendre avec une IA :</span>
+    <span class="tuto-ai-label">Aide IA :</span>
     <div class="tuto-ai-actions">
+      <select id="tuto-ai-persona" class="tuto-ai-select" aria-label="Style du formateur IA">
+        <option value="essentiel">⚡ Coach Essentiel (Synthétique)</option>
+        <option value="tuteur" selected>🧭 Tuteur Pas-à-Pas (Guidé)</option>
+        <option value="expert">🎓 Mentor Expert (Détaillé)</option>
+      </select>
       <button type="button" class="tuto-ai-btn" id="btn-copy-ai-prompt">
         Copier le prompt IA
       </button>

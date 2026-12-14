@@ -137,14 +137,54 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  // 4. Barre d'aide IA (Copier prompt + Lancement ChatGPT / Claude / Gemini / Perplexity)
+  // 4. Barre d'aide IA (3 personnalités + Copier prompt + Lancement ChatGPT / Claude / Gemini / Perplexity)
   const aiBar = document.getElementById('tuto-ai-bar');
   if (aiBar) {
+    const personaSelect = document.getElementById('tuto-ai-persona');
     const copyBtn = document.getElementById('btn-copy-ai-prompt');
     const statusEl = document.getElementById('tuto-ai-status');
     const aiLinks = aiBar.querySelectorAll('.tuto-ai-link');
 
+    const AI_PERSONAS = {
+      essentiel: {
+        role: 'Tu es un Coach Essentiel (synthétique et direct) pour des apprenants en développement web/mobile (niveau Bac+2).',
+        consignes: [
+          '1. Résume l\'objectif de ce tutoriel en 2 ou 3 phrases très courtes.',
+          '2. Liste uniquement les 3 points clés essentiels à retenir.',
+          '3. Pose-moi 1 question rapide pour vérifier que j\'ai compris l\'idée principale.'
+        ]
+      },
+      tuteur: {
+        role: 'Tu es un Tuteur Pas-à-Pas (pédagogique et bienveillant) pour des apprenants en développement web/mobile (niveau Bac+2).',
+        consignes: [
+          '1. Explique l\'objectif et chaque notion étape par étape en français simple (A2/B1) avec une analogie concrète.',
+          '2. Donne des mini-exemples clairs sans afficher toute la solution d\'un seul coup.',
+          '3. Pose-moi 2 questions pour vérifier ma compréhension avant de continuer.'
+        ]
+      },
+      expert: {
+        role: 'Tu es un Mentor Expert (technique et approfondi) pour des développeurs en formation professionnalisante (niveau Bac+2).',
+        consignes: [
+          '1. Explique en détail le fonctionnement interne, les choix d\'architecture et le "pourquoi" de chaque étape.',
+          '2. Indique les erreurs ou pièges fréquents à éviter et les bonnes pratiques professionnelles.',
+          '3. Propose un mini-défi ou une question de mise en pratique pour aller plus loin.'
+        ]
+      }
+    };
+
+    if (personaSelect) {
+      const savedPersona = localStorage.getItem('tutoAiPersona');
+      if (savedPersona && AI_PERSONAS[savedPersona]) {
+        personaSelect.value = savedPersona;
+      }
+      personaSelect.addEventListener('change', function() {
+        localStorage.setItem('tutoAiPersona', personaSelect.value);
+      });
+    }
+
     function buildAiPrompt(maxContentLength) {
+      const personaKey = (personaSelect && AI_PERSONAS[personaSelect.value]) ? personaSelect.value : 'tuteur';
+      const persona = AI_PERSONAS[personaKey];
       const id = aiBar.dataset.tutoId || '';
       const title = aiBar.dataset.tutoTitle || document.title;
       const ua = aiBar.dataset.tutoUa || '';
@@ -156,20 +196,18 @@ document.addEventListener("DOMContentLoaded", function() {
       }
 
       return [
-        'Tu es un tuteur pédagogique bienveillant pour des apprenants en développement web/mobile (niveau Bac+2).',
-        'Aide-moi à comprendre ce tutoriel étape par étape, en français simple et clair :',
+        persona.role,
+        'Aide-moi à comprendre ce tutoriel :',
         '- Code : ' + id + (ua ? ' | UA : ' + ua : '') + (domaine ? ' | Domaine : ' + domaine : ''),
         '- Titre : ' + title,
         '- Lien : ' + window.location.href,
         '',
-        'Consignes :',
-        '1. Résume l\'objectif du tutoriel en 3 phrases simples.',
-        '2. Explique les notions clés avec des exemples concrets.',
-        '3. Pose-moi 2 questions pour vérifier ma compréhension avant de me donner la solution complète.',
+        'Consignes :'
+      ].concat(persona.consignes, [
         '',
         'Contenu du tutoriel :',
         rawText
-      ].join('\n');
+      ]).join('\n');
     }
 
     function copyToClipboard(text, message) {

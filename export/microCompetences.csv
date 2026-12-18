@@ -1,0 +1,36 @@
+---
+layout: null
+permalink: /export/microCompetences.csv
+---
+{%- capture newline %}
+{% endcapture -%}
+"ordre","code","titre","sous_titre","competence_reference","lien","description","reference"
+{%- assign domaines = site.domaines | sort: "code" -%}
+{%- for p in domaines -%}
+  {%- assign comp = site.competences | where: "code", p.competence | first -%}
+  {%- assign _ordre   = p.ordre | default: p.nav_order | default: forloop.index -%}
+  {%- assign _code    = (p.code | append: "") | strip -%}
+  {%- assign _titre   = (p.title | append: "") | strip | replace: '"','""' | replace: '\n',' ' | replace: '\r',' ' -%}
+  {%- assign _soustitre = "" -%}
+  {%- assign _compref = (comp.reference | append: "") | strip -%}
+  {%- assign prod_url = site.production_url | default: "https://solicode-web-mobile.github.io" -%}
+  {%- if p.url != empty and p.url != nil -%}
+    {%- assign _lien = prod_url | append: site.baseurl | append: p.url -%}
+  {%- else -%}
+    {%- assign _lien = "" -%}
+  {%- endif -%}
+  {%- assign _desc    = (p.capacite_finale | append: "") | strip | replace: '"','""' | replace: '\n',' ' | replace: '\r',' ' -%}
+  {%- assign filiere = site.filiere | default: "DMB" -%}
+  {%- if comp and comp.module_reference -%}
+    {%- assign mod_filiere = comp.module_reference | split: "-" | first -%}
+    {%- if mod_filiere and mod_filiere != "" -%}
+      {%- assign filiere = mod_filiere -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if p.reference and p.reference != "" -%}
+    {%- assign _ref = p.reference -%}
+  {%- else -%}
+    {%- assign _ref = filiere | append: "-" | append: _code -%}
+  {%- endif -%}
+{{ newline }}"{{ _ordre }}","{{ _code }}","{{ _titre }}","{{ _soustitre }}","{{ _compref }}","{{ _lien }}","{{ _desc }}","{{ _ref }}"
+{%- endfor -%}

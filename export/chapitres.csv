@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /export/chapitres.csv
+---
+{%- capture newline %}
+{% endcapture -%}
+"ordre","code","nom","unite_apprentissage_reference","duree_en_heure","isOfficiel","lien","description","formateur_reference","reference","is_imitation_ua","etape","type_chapitre"
+{%- assign filiere = site.filiere | default: "DMB" -%}
+{%- assign prod_url = site.production_url | default: "https://solicode-web-mobile.github.io" -%}
+{%- assign tutos = site.tutos | where: "version", "normal" | sort: "nav_order" -%}
+{%- for p in tutos -%}
+  {%- assign _ordre = p.nav_order | default: forloop.index -%}
+  {%- assign _etape = p.etape | default: "" -%}
+  {%- assign _type_chapitre = p.type | default: "" | strip | replace: '"','""' -%}
+  {%- assign _code = p.tuto_id | append: "" | strip -%}
+  {%- assign _nom = p.title | append: "" | strip | replace: '"','""' | replace: '\n',' ' | replace: '\r',' ' -%}
+  {%- assign _ua = p.ua | append: "" | strip -%}
+  {%- assign _ua_ref = filiere | append: "-" | append: _ua -%}
+  {%- assign _duree = "1" -%}
+  {%- assign _isofficiel = "1" -%}
+  {%- if p.url != empty and p.url != nil -%}
+    {%- assign _lien = prod_url | append: site.baseurl | append: p.url -%}
+  {%- else -%}
+    {%- assign _lien = "" -%}
+  {%- endif -%}
+  {%- assign _raw_desc = p.content | split: '## 1. Objectif' -%}
+  {%- if _raw_desc.size > 1 -%}
+    {%- assign _desc_part = _raw_desc[1] | split: '## 2.' | first | strip -%}
+    {%- assign _desc = _desc_part | markdownify | replace: '"','""' | replace: '\n','' | replace: '\r','' -%}
+  {%- else -%}
+    {%- assign _desc = "" -%}
+  {%- endif -%}
+  {%- assign _formateur = "" -%}
+  {%- assign _ref = filiere | append: "-" | append: _code -%}
+  {%- assign _imitation = "0" -%}
+{{ newline }}"{{ _ordre }}","{{ _code }}","{{ _nom }}","{{ _ua_ref }}","{{ _duree }}","{{ _isofficiel }}","{{ _lien }}","{{ _desc }}","{{ _formateur }}","{{ _ref }}","{{ _imitation }}","{{ _etape }}","{{ _type_chapitre }}"
+{%- endfor -%}

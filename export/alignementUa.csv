@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /export/alignementUa.csv
+---
+{%- capture newline %}
+{% endcapture -%}
+"ordre","unite_apprentissage_reference","session_formation_reference","description","reference"
+{%- assign filiere = site.filiere | default: "DMB" -%}
+{%- assign sessions = site.sessions | sort: "nav_order" -%}
+{%- assign global_index = 0 -%}
+{%- for s in sessions -%}
+  {%- assign _legacy_session_ref = filiere | append: "-" | append: s.code -%}
+  {%- if s.reference and s.reference != "" -%}
+    {%- assign _session_ref = s.reference -%}
+  {%- else -%}
+    {%- assign _session_ref = _legacy_session_ref -%}
+  {%- endif -%}
+  {%- if s.uas -%}
+    {%- for ua_code in s.uas -%}
+      {%- assign global_index = global_index | plus: 1 -%}
+      {%- assign _ua_ref = filiere | append: "-" | append: ua_code | strip -%}
+      {%- assign _desc = "" -%}
+      {%- assign _ref = _session_ref | append: "-" | append: _ua_ref -%}
+{{ newline }}"{{ global_index }}","{{ _ua_ref }}","{{ _session_ref }}","{{ _desc }}","{{ _ref }}"
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
